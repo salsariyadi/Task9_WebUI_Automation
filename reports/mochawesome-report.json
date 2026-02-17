@@ -1,0 +1,160 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-02-17T12:56:35.463Z",
+    "end": "2026-02-17T12:56:37.832Z",
+    "duration": 2369,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d26b9f7d-abeb-4076-8c54-d15da3821565",
+      "title": "",
+      "fullFile": "C:\\Users\\salsabila.putri\\Downloads\\Personal Space\\QA\\Sesi_9\\sesi9.js",
+      "file": "\\sesi9.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1fc6d098-0275-4c9a-84fc-b48efa12236b",
+          "title": "SauceDemo Automation Test",
+          "fullFile": "C:\\Users\\salsabila.putri\\Downloads\\Personal Space\\QA\\Sesi_9\\sesi9.js",
+          "file": "\\sesi9.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"SauceDemo Automation Test\"",
+              "fullTitle": "SauceDemo Automation Test \"before all\" hook in \"SauceDemo Automation Test\"",
+              "timedOut": false,
+              "duration": 1800,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n    .forBrowser('chrome')\n    .build();\nawait driver.get('https://www.saucedemo.com');",
+              "err": {},
+              "uuid": "52c41dde-15b9-4298-8eed-6aa80d46a913",
+              "parentUUID": "1fc6d098-0275-4c9a-84fc-b48efa12236b",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"SauceDemo Automation Test\"",
+              "fullTitle": "SauceDemo Automation Test \"after all\" hook in \"SauceDemo Automation Test\"",
+              "timedOut": false,
+              "duration": 74,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) {\n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "9c9f59c7-4a7e-4bf0-9461-801c22883ccf",
+              "parentUUID": "1fc6d098-0275-4c9a-84fc-b48efa12236b",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Sukses Login",
+              "fullTitle": "SauceDemo Automation Test Sukses Login",
+              "timedOut": false,
+              "duration": 346,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let username = await driver.findElement(By.css('[data-test=\"username\"]'));\n        await username.sendKeys('standard_user');\n        let password = await driver.findElement(By.css('[data-test=\"password\"]'));\n        await password.sendKeys('secret_sauce');\n        let loginBtn = await driver.findElement(By.css('[data-test=\"login-button\"]'));\n        await loginBtn.click();\n        let appLogo = await driver.wait(\n            until.elementLocated(By.className('app_logo')),\n            10000\n        );\n        let logoText = await appLogo.getText();\n        assert.strictEqual(logoText, 'Swag Labs');",
+              "err": {},
+              "uuid": "036579e3-d14d-4cc5-97b1-3bf8c6d3596b",
+              "parentUUID": "1fc6d098-0275-4c9a-84fc-b48efa12236b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Urutkan Produk dari A-Z",
+              "fullTitle": "SauceDemo Automation Test Urutkan Produk dari A-Z",
+              "timedOut": false,
+              "duration": 141,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let dropdown = await driver.wait(\n            until.elementLocated(By.css('[data-test=\"product-sort-container\"]')),\n            10000\n        );\n        await dropdown.click();\n        let optionAZ = await driver.findElement(By.css('option[value=\"az\"]'));\n        await optionAZ.click();\n        let firstProduct = await driver.findElement(By.className('inventory_item_name'));\n        let productText = await firstProduct.getText();\n        assert.strictEqual(productText, 'Sauce Labs Backpack');",
+              "err": {},
+              "uuid": "12f68d92-6da3-4948-b389-2c1231667e0d",
+              "parentUUID": "1fc6d098-0275-4c9a-84fc-b48efa12236b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "036579e3-d14d-4cc5-97b1-3bf8c6d3596b",
+            "12f68d92-6da3-4948-b389-2c1231667e0d"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 487,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome-report",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports",
+        "reportFilename": "mochawesome-report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

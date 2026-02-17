@@ -1,0 +1,20 @@
+{
+  "name": "selenium-mocha-digital-skola",
+  "version": "1.0.0",
+  "description": "Selenium WebDriver automation for SauceDemo using Mocha",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha sesi9.js --timeout 60000",
+    "report-mochawesome": "mocha sesi9.js --timeout 60000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=mochawesome-report",
+    "report-simple-html": "mocha sesi9.js --timeout 60000 --reporter mocha-simple-html-reporter --reporter-options output=reports/simple-report.html"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "chromedriver": "^145.0.3",
+    "mocha": "^10.8.2",
+    "mocha-simple-html-reporter": "^2.0.0",
+    "mochawesome": "^7.1.4",
+    "selenium-webdriver": "^4.40.0"
+  }
+}
